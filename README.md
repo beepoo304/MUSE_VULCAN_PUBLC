@@ -41,6 +41,15 @@ Agent Muse **musi** najpierw zebrać odpowiedzi i dopiero potem tworzyć panele.
    - frekwencja: osobno dla każdego dziecka według jego planu — **dwa sprawdzenia co 5 min od początku każdej lekcji**, potem cisza do następnej lekcji (nauczyciele wpisują frekwencję na początku lekcji),
    - odświeżanie na żądanie, treści, odpowiedzi, usunięcia i usprawiedliwienia: **od razu po kliknięciu** w panelu (akcja panelu natychmiast uruchamia zadanie agenta pobierające dane z eduVulcan); monitoring co 5 min jest tylko zabezpieczeniem, gdyby zadanie nie wystartowało.
 7. **Powiadomienia**: o czym informować (wejście/wyjście, nowa wiadomość, nowa ocena, nieobecność/spóźnienie, nowe zadanie/sprawdzian/kartkówka, zmiana w planie, wysłana odpowiedź, błąd), w jakich godzinach, jakim kanałem. Domyślnie: tylko o zmianach, bez okresowych podsumowań, bez powielania, krótko tekstem.
+
+### Deduplikacja powiadomień (ta sama zmiana tylko raz)
+
+- Monitoring trzyma rejestr `notifiedKeys` w jedynym pliku stanu (`hidden_files/state.json` celu monitoringu); starych plików stanu nie używa.
+- Każda zmiana ma stabilny klucz, np. `bartek-exit-2026-12-11-14:22`, `zoska-grade-2026-12-11-hiszpanski-33-poprawa`, `ela-msg-2026-12-11-14:46-grecka-otremba-informacje`.
+- Klucz już w rejestrze = zmiana zgłoszona: nie powiadamiać ponownie, nawet gdy migawka panelu jest starsza. Nowe klucze zapisać do rejestru przed zgłoszeniem.
+- Jeden kanał wysyłki: powiadomienie tylko w raporcie końcowym zadania, dostawa kieruje je do wątku powiadomień. Agent nie wysyła go dodatkowo sam — to był powód duplikatów.
+- Korekta zgłoszonej zmiany to nowy klucz z dopiskiem `-korekta`, zgłaszana raz.
+
 8. **Login eduVulcan**: jeden login opiekuna zwykle obejmuje wszystkie dzieci. Agent prosi o zapisanie go **wyłącznie przez Secure Vault**. Hasła nie wolno przyjmować w czacie, zapisywać w plikach, pamięci ani repo.
 
 Po zebraniu odpowiedzi agent podsumowuje konfigurację (bez sekretów) i pyta o potwierdzenie, a potem buduje panele.

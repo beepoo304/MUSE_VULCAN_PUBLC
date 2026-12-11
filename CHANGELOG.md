@@ -76,3 +76,8 @@ Wszystkie wpisy po polsku. Data: 2026-12-11, o ile nie zaznaczono inaczej.
 - Odświeżanie pobiera tylko nagłówki wiadomości; treść po ikonce odśwież w widoku wiadomości. Średnie tylko z eduVulcan.
 - Badge średniej w jednej linii (nowrap). Brak mrugania: stała wysokość statusu, poprzednie dane zostają, zakładka bez resetu.
 - Szablony zanonimizowane: bez danych osobowych, haseł i kluczy.
+
+## 2026-12-11 — deduplikacja powiadomień
+
+- Naprawiono duplikaty powiadomień w wątku „Powiadomienia eduVulcan”: rejestr `notifiedKeys` ze stabilnymi kluczami zmian w jedynym pliku stanu monitoringu, zapis klucza przed zgłoszeniem, jeden kanał wysyłki (raport końcowy zadania, bez dodatkowej wysyłki przez agenta).
+- Starsza migawka panelu nie oznacza już „nowej” zmiany; decyduje brak klucza w rejestrze.
