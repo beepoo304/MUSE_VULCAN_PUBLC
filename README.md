@@ -4,6 +4,16 @@ Szablony przestrzeni (paneli) eduVulcan dla Muse oraz instrukcja dla agenta Muse
 
 **W tym repo nie ma żadnych danych osobowych ani sekretów.** Nie wpisuj do repo haseł, loginów, kluczy uczniów, nazwisk, nazw szkół ani identyfikatorów kont. Login eduVulcan użytkownik zapisuje wyłącznie w Secure Vault swojego Muse. Klucze uczniów agent trzyma wyłącznie po stronie serwera panelu, nigdy w UI ani w repo.
 
+## ⚠️ WYMAGANE przy instalacji: klucze uczniów
+
+**Sam login z Secure Vault NIE wystarczy.** Każdy panel dziecka wymaga **jego własnego klucza ucznia (`pupilKey`) z eduVulcan** — osobny klucz dla każdego dziecka (także dla panelu osobistego). Bez klucza panel nie pobierze danych dziecka; komunikat o wymaganym zalogowaniu/braku danych może oznaczać właśnie brak klucza, a nie błąd logowania.
+
+Agent instalujący panele **musi** przy instalacji:
+
+1. Ustalić klucz każdego dziecka z zalogowanej sesji eduVulcan (np. `api/Context`) albo poprosić o niego użytkownika.
+2. Wpisać klucz **wyłącznie po stronie serwera** danego panelu, zastępując placeholder `{{KLUCZ_UCZNIA}}`.
+3. **Nigdy** nie wpisywać kluczy do repo, do UI panelu ani do pamięci długoterminowej i nie commitować ich na GitHub.
+
 ## Jak użyć (użytkownik)
 
 1. Zainstaluj Muse i załóż konto Meta (e-mailem albo telefonem; Facebook nie jest potrzebny).
@@ -50,7 +60,7 @@ Agent Muse **musi** najpierw zebrać odpowiedzi i dopiero potem tworzyć panele.
 - Jeden kanał wysyłki: powiadomienie tylko w raporcie końcowym zadania, dostawa kieruje je do wątku powiadomień. Agent nie wysyła go dodatkowo sam — to był powód duplikatów.
 - Korekta zgłoszonej zmiany to nowy klucz z dopiskiem `-korekta`, zgłaszana raz.
 
-8. **Login eduVulcan**: jeden login opiekuna zwykle obejmuje wszystkie dzieci. Agent prosi o zapisanie go **wyłącznie przez Secure Vault**. Hasła nie wolno przyjmować w czacie, zapisywać w plikach, pamięci ani repo.
+8. **Login eduVulcan i klucze uczniów (oba wymagane)**: jeden login opiekuna zwykle obejmuje wszystkie dzieci; agent prosi o zapisanie go **wyłącznie przez Secure Vault**. Hasła nie wolno przyjmować w czacie, zapisywać w plikach, pamięci ani repo. Dodatkowo każde dziecko ma **własny klucz ucznia (`pupilKey`)**, bez którego jego panel nie działa — agent ustala klucze przy instalacji (patrz sekcja „WYMAGANE przy instalacji: klucze uczniów” na górze README) i wpisuje je wyłącznie po stronie serwera paneli, nigdy do repo.
 
 Po zebraniu odpowiedzi agent podsumowuje konfigurację (bez sekretów) i pyta o potwierdzenie, a potem buduje panele.
 
