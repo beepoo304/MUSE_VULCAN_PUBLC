@@ -147,3 +147,12 @@ MIT — patrz `LICENSE`.
 ## Historia zmian
 
 Pełna historia po polsku: [`CHANGELOG.md`](CHANGELOG.md).
+
+## Odświeżanie przyrostowe i średnie (2026-12-11)
+
+- Dotyczy wszystkich profili: rodzicielskich i osobistych.
+- Odświeżanie porównuje dane z migawką.
+- Pobiera tylko nowe albo zmienione dane.
+- Wiadomości z zapisaną treścią nie są otwierane ponownie.
+- Średnie są pobierane z eduVulcan.
+- Agent nie liczy średnich sam.
