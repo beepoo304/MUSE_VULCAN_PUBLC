@@ -40,3 +40,10 @@ Wszystkie wpisy po polsku. Data: 2026-12-11, o ile nie zaznaczono inaczej.
 - Dodano szczegółowe README po polsku i niniejszą historię zmian do obu repozytoriów.
 
 - Odświeżanie na żądanie działa od razu po kliknięciu (zadanie agenta z akcji panelu), nie co 5 min.
+
+## 2026-12-11 — priorytet odświeżania na żądanie
+
+- Przyczyna opóźnień: jedna wspólna przeglądarka — żądanie odświeżenia czekało w kolejce za rutynowym zadaniem monitoringu.
+- Monitoring zaczyna przebieg od kolejek na żądanie; przy oczekującym żądaniu obsługuje tylko je i pomija rutynę.
+- Rutyna tylko dla sprawdzeń po terminie, jedno krótkie zadanie przeglądarki, ponowne sprawdzenie kolejek przed kolejnym krokiem.
+- Zadania na żądanie oznaczone PRIORYTET; panel pokazuje „W kolejce” vs „Pobieram z eduVulcan…”.
