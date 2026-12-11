@@ -53,7 +53,7 @@ Wszystkie wpisy po polsku. Data: 2026-12-11, o ile nie zaznaczono inaczej.
 - Wiadomości z treścią nieotwierane ponownie.
 - Średnie pobierane z eduVulcan, nie liczone przez agenta.
 
-## 2026-12-11 — wiadomości: treść tylko na żądanie
-
-- We wszystkich panelach odświeżanie pobiera tylko nagłówki/listę wiadomości, bez treści; zastępuje to wcześniejszy zapis o pobieraniu treści wszystkich wiadomości przy odświeżeniu.
-- Treść wiadomości pobiera się dopiero na żądanie, ikonką odśwież w widoku pojedynczej wiadomości.
+## 2026-12-11 — ujednolicony status odświeżania
+- Wszystkie panele szkolne identyczne, jeden wzorzec.
+- „Pobrano: data godzina” i „ostatnia aktualizacja” w każdym panelu.
+- Status w jednej kolumnie, bez rozjeżdżania na dwie kolumny.

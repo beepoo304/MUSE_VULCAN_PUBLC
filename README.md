@@ -39,7 +39,7 @@ Agent Muse **musi** najpierw zebrać odpowiedzi i dopiero potem tworzyć panele.
    - wiadomości: co ok. **15 min**,
    - oceny / zadania / sprawdziany / plan: co ok. **30 min**,
    - frekwencja: osobno dla każdego dziecka według jego planu — **dwa sprawdzenia co 5 min od początku każdej lekcji**, potem cisza do następnej lekcji (nauczyciele wpisują frekwencję na początku lekcji),
-   - odświeżanie na żądanie, pobranie treści pojedynczej wiadomości ikonką odśwież w jej widoku, odpowiedzi, usunięcia i usprawiedliwienia: **od razu po kliknięciu** w panelu (akcja panelu natychmiast uruchamia zadanie agenta pobierające dane z eduVulcan); monitoring co 5 min jest tylko zabezpieczeniem, gdyby zadanie nie wystartowało.
+   - odświeżanie na żądanie, treści, odpowiedzi, usunięcia i usprawiedliwienia: **od razu po kliknięciu** w panelu (akcja panelu natychmiast uruchamia zadanie agenta pobierające dane z eduVulcan); monitoring co 5 min jest tylko zabezpieczeniem, gdyby zadanie nie wystartowało.
 7. **Powiadomienia**: o czym informować (wejście/wyjście, nowa wiadomość, nowa ocena, nieobecność/spóźnienie, nowe zadanie/sprawdzian/kartkówka, zmiana w planie, wysłana odpowiedź, błąd), w jakich godzinach, jakim kanałem. Domyślnie: tylko o zmianach, bez okresowych podsumowań, bez powielania, krótko tekstem.
 8. **Login eduVulcan**: jeden login opiekuna zwykle obejmuje wszystkie dzieci. Agent prosi o zapisanie go **wyłącznie przez Secure Vault**. Hasła nie wolno przyjmować w czacie, zapisywać w plikach, pamięci ani repo.
 
@@ -91,13 +91,12 @@ Kolejność zakładek panelu szkolnego: **Frekwencja (pierwsza i domyślna), Wia
 
 Filtry, „Nadchodzące (N)", karty z etykietami Dziś/Jutro. Badge z liczbą nowych na przycisku zakładki; znika po otwarciu zakładki. Agent informuje o nowych.
 
-## Wiadomości (wszystkie panele)
+## Wiadomości (panele rodzicielskie)
 
-- Panele rodzicielskie: Odebrane / Wysłane / Kosz, szukaj, „✎ Napisz", awatary. Panele osobiste: tylko odczyt, bez odpisywania i kasowania.
-- We wszystkich panelach (rodzicielskich i osobistych, przedszkolnym i szkolnych) „Odśwież" pobiera **tylko nagłówki/listę wiadomości, bez treści**. Odświeżanie nie pobiera treści żadnych wiadomości z listy.
-- Treść wiadomości pobiera się **dopiero na żądanie, ikonką odśwież w widoku pojedynczej wiadomości**; dopiero wtedy oznacz ją jako przeczytaną także w eduVulcan. Samo otwarcie widoku wiadomości nie pobiera jej treści.
+- Odebrane / Wysłane / Kosz, szukaj, „✎ Napisz", awatary.
+- „Odśwież" w skrzynce odbiorczej: pobiera naraz listę + treści wszystkich wiadomości z listy. Otwarcie pokazuje treść od razu (bez komunikatu o zamówieniu pobrania) i oznacza jako przeczytaną także w eduVulcan.
 - Odpowiedź: zwykły przycisk „Wyślij", bez dodatkowego potwierdzania. Status „Wysłana" dopiero po weryfikacji, że wiadomość pojawiła się w eduVulcan jako wysłana.
-- Kasowanie do Kosza ze statusem usunięcia w eduVulcan; podgląd treści tylko, jeśli treść pobrano wcześniej na żądanie. Usunięta nie wraca przy kolejnych pobraniach.
+- Kasowanie do Kosza ze statusem usunięcia w eduVulcan i podglądem treści. Usunięta nie wraca przy kolejnych pobraniach.
 
 ## Panel przedszkolny
 
@@ -107,7 +106,7 @@ Karta „Dzisiaj" wejście/wyjście, zakładki Wejście/Wyjście, Wiadomości (O
 
 Agent ustawia zadanie cykliczne według interwałów z konfiguratora i:
 
-- obsługuje kolejki paneli: odświeżenia (tylko nagłówki/lista wiadomości bez treści + pozostałe dane, zapis migawki), pobranie treści pojedynczej wiadomości na żądanie ikonką odśwież w jej widoku, odpowiedzi (wysyłane od razu po „Wyślij", weryfikowane w wysłanych), usunięcia, usprawiedliwienia **tylko utworzone przez opiekuna w panelu**;
+- obsługuje kolejki paneli: odświeżenia (lista wiadomości + treści wszystkich + pozostałe dane, zapis migawki), treści wiadomości, odpowiedzi (wysyłane od razu po „Wyślij", weryfikowane w wysłanych), usunięcia, usprawiedliwienia **tylko utworzone przez opiekuna w panelu**;
 - pilnuje zmian: wejście/wyjście, wiadomości, oceny, zadania/sprawdziany, plan, frekwencja według reguły dwóch sprawdzeń na lekcję;
 - zapisuje migawki do paneli rodzicielskich i osobistych; oceny szczegółowo (przedmiot, wartość, opis, waga, data, nauczyciel, średnia), plan ze wszystkimi zmianami;
 - używa zalogowanej sesji przeglądarki; po wygaśnięciu loguje się ponownie loginem z Secure Vault, bez proszenia o hasło w czacie; jedno krótkie powiadomienie, gdy się nie uda;
@@ -119,7 +118,7 @@ Rozwiązania mają być oszczędne: skrypty w tle bez modelu tam, gdzie się da;
 
 Przeglądarka i sesja eduVulcan są jedne i wspólne dla zadań na żądanie oraz rutynowego monitoringu — zadanie uruchomione wcześniej blokuje późniejsze. Dlatego:
 
-- Kliknięcie „Odśwież” (i ikonka odśwież treści w widoku pojedynczej wiadomości, odpowiedź, usunięcie, usprawiedliwienie) ma **pierwszeństwo przed rutynowym monitoringiem**. Zadanie panelu startuje od razu, z oznaczeniem PRIORYTET.
+- Kliknięcie „Odśwież” (i treść, odpowiedź, usunięcie, usprawiedliwienie) ma **pierwszeństwo przed rutynowym monitoringiem**. Zadanie panelu startuje od razu, z oznaczeniem PRIORYTET.
 - Przebieg monitoringu zaczyna od sprawdzenia kolejek na żądanie, jeszcze przed przeglądarką. Jeśli cokolwiek oczekuje, obsługuje **wyłącznie to** i kończy przebieg; rutynę pomija w całości (wykona ją następny przebieg).
 - Rutyna obejmuje tylko sprawdzenia, których termin minął, w jednym krótkim zadaniu przeglądarki (cel: zwolnić przeglądarkę w <5 min). Żadnego pełnego przeglądu wszystkich dzieci co 5 min.
 - Przed kolejnym krokiem rutynowym monitoring ponownie sprawdza kolejki; nowe żądanie przerywa rutynę.
@@ -154,6 +153,17 @@ Pełna historia po polsku: [`CHANGELOG.md`](CHANGELOG.md).
 - Dotyczy wszystkich profili: rodzicielskich i osobistych.
 - Odświeżanie porównuje dane z migawką.
 - Pobiera tylko nowe albo zmienione dane.
-- Odświeżanie pobiera tylko nagłówki/listę wiadomości, bez treści; treść pobiera się dopiero na żądanie ikonką odśwież w widoku pojedynczej wiadomości. Wiadomości z już pobraną treścią nie są otwierane ponownie.
+- Wiadomości z zapisaną treścią nie są otwierane ponownie.
 - Średnie są pobierane z eduVulcan.
 - Agent nie liczy średnich sam.
+
+## Ujednolicony status odświeżania (2026-12-11)
+
+- Wszystkie panele szkolne (rodzicielskie i osobiste) mają identyczny nagłówek, status odświeżania i układ; jeden panel jest wzorcem dla pozostałych.
+- Nagłówek: „Dziennik eduVulcan · ostatnia aktualizacja: DD.MM.RRRR GG:MM”.
+- Pod zakładkami: „Pobrano: DD.MM.RRRR GG:MM” i przycisk „Odśwież” po prawej. Nie „Stan na …”.
+- Status odświeżania: jedna kolumna wyrównana do lewej, mała czcionka, krótkie linie:
+  - „⟳ Pobieram z eduVulcan…” / „Rozpoczęto: DD.MM.RRRR GG:MM”, albo
+  - „◷ W kolejce” / „Zgłoszono: DD.MM.RRRR GG:MM”.
+- Tekst statusu nie rozjeżdża się na dwie kolumny i nie jest rozciągany; ikona w linii z tekstem, data w osobnej linii pod spodem. Bez długiego akapitu wyjaśniającego (maks. „Widok odświeży się sam.”).
+- „Ponów” tylko po zawieszeniu/błędzie. Po zakończeniu daty „Pobrano” i „ostatnia aktualizacja” zmieniają się na nowe, a status znika.
