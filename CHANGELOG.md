@@ -67,3 +67,12 @@ Wszystkie wpisy po polsku. Data: 2026-12-11, o ile nie zaznaczono inaczej.
 
 - Diagnoza: klikanie po widokach UI sekcja po sekcji + kolejka jednej przeglądarki + pobieranie wszystkich sekcji mimo samych nagłówków.
 - Szybka ścieżka: API w zalogowanej sesji, wywołania równolegle, pomijanie sekcji świeżych <30 min, jeden zapis migawki.
+
+## 2026-12-11 — kolejka, pomiary, zapis częściowy, brak mrugania
+
+- Kolejka odświeżania: single-flight dedupe, stany w kolejce/w trakcie/wykonane/częściowe/błąd, pierwszeństwo na żądanie przed monitoringiem.
+- Pomiary etapów kolejka/pobieranie/zapis/łącznie liczone w kodzie i pokazywane w statusie; linia czasów zawijana, nieucięta.
+- Zapis częściowy po limicie pobierania: scalanie sekcji bez kasowania reszty.
+- Odświeżanie pobiera tylko nagłówki wiadomości; treść po ikonce odśwież w widoku wiadomości. Średnie tylko z eduVulcan.
+- Badge średniej w jednej linii (nowrap). Brak mrugania: stała wysokość statusu, poprzednie dane zostają, zakładka bez resetu.
+- Szablony zanonimizowane: bez danych osobowych, haseł i kluczy.
