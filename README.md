@@ -161,9 +161,9 @@ Pełna historia po polsku: [`CHANGELOG.md`](CHANGELOG.md).
 
 - Wszystkie panele szkolne (rodzicielskie i osobiste) mają identyczny nagłówek, status odświeżania i układ; jeden panel jest wzorcem dla pozostałych.
 - Nagłówek: „Dziennik eduVulcan · ostatnia aktualizacja: DD.MM.RRRR GG:MM”.
-- Pod zakładkami: „Pobrano: DD.MM.RRRR GG:MM” i przycisk „Odśwież” po prawej. Nie „Stan na …”.
-- Status odświeżania: jedna kolumna wyrównana do lewej, mała czcionka, krótkie linie:
-  - „⟳ Pobieram z eduVulcan…” / „Rozpoczęto: DD.MM.RRRR GG:MM”, albo
-  - „◷ W kolejce” / „Zgłoszono: DD.MM.RRRR GG:MM”.
-- Tekst statusu nie rozjeżdża się na dwie kolumny i nie jest rozciągany; ikona w linii z tekstem, data w osobnej linii pod spodem. Bez długiego akapitu wyjaśniającego (maks. „Widok odświeży się sam.”).
-- „Ponów” tylko po zawieszeniu/błędzie. Po zakończeniu daty „Pobrano” i „ostatnia aktualizacja” zmieniają się na nowe, a status znika.
+- Pod zakładkami, w jednej linii: „Pobrano: DD.MM.RRRR GG:MM” po lewej (data i godzina nie łamią się na dwie linie) i przycisk tekstowy „↻ Odśwież” po prawej — ikona+tekst, identyczny we wszystkich panelach. Nie sama ikona, nie „Stan na …”.
+- Status odświeżania: max 2 krótkie linie łącznie, jedna kolumna do lewej, mała czcionka:
+  - „⟳ Pobieram… rozpoczęto GG:MM”, albo
+  - „◷ W kolejce · zgłoszono GG:MM”.
+- Bez akapitów wyjaśniających: żadnych tekstów typu „Tylko nagłówki wiadomości — treść pobierzesz ikoną…”, „Widok odświeży się sam”, „Zadanie priorytetowe czeka na start…”.
+- Po błędzie/zawieszeniu: „⚠ Nie udało się odświeżyć” i przycisk „↻ Ponów” w miejscu przycisku Odśwież. Po zakończeniu daty „Pobrano” i „ostatnia aktualizacja” zmieniają się na nowe, a status znika.

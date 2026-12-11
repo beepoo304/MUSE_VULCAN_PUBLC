@@ -57,3 +57,8 @@ Wszystkie wpisy po polsku. Data: 2026-12-11, o ile nie zaznaczono inaczej.
 - Wszystkie panele szkolne identyczne, jeden wzorzec.
 - „Pobrano: data godzina” i „ostatnia aktualizacja” w każdym panelu.
 - Status w jednej kolumnie, bez rozjeżdżania na dwie kolumny.
+
+## 2026-12-11 — status odświeżania 1:1, max 2 linie
+
+- Panele szkolne rodzicielskie i osobiste ujednolicone 1:1: ten sam przycisk tekstowy „↻ Odśwież” (nie sama ikona), ten sam wiersz „Pobrano: DD.MM.RRRR GG:MM” w jednej linii.
+- Status odświeżania skrócony do max 2 krótkich linii; usunięte akapity wyjaśniające („Tylko nagłówki…”, „Widok odświeży się sam”, „Zadanie priorytetowe czeka…”).
