@@ -38,3 +38,5 @@ Wszystkie wpisy po polsku. Data: 2026-12-11, o ile nie zaznaczono inaczej.
 - Mniejsze teksty w całej aplikacji, wzorzec schludności panelu przedszkolnego.
 - Przygotowano prywatne repo rodzinne oraz publiczne repo szablonów bez danych osobowych.
 - Dodano szczegółowe README po polsku i niniejszą historię zmian do obu repozytoriów.
+
+- Odświeżanie na żądanie działa od razu po kliknięciu (zadanie agenta z akcji panelu), nie co 5 min.

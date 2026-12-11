@@ -39,7 +39,7 @@ Agent Muse **musi** najpierw zebrać odpowiedzi i dopiero potem tworzyć panele.
    - wiadomości: co ok. **15 min**,
    - oceny / zadania / sprawdziany / plan: co ok. **30 min**,
    - frekwencja: osobno dla każdego dziecka według jego planu — **dwa sprawdzenia co 5 min od początku każdej lekcji**, potem cisza do następnej lekcji (nauczyciele wpisują frekwencję na początku lekcji),
-   - kolejki paneli (odświeżenia, treści, odpowiedzi, usunięcia, usprawiedliwienia): co **5 min**.
+   - odświeżanie na żądanie, treści, odpowiedzi, usunięcia i usprawiedliwienia: **od razu po kliknięciu** w panelu (akcja panelu natychmiast uruchamia zadanie agenta pobierające dane z eduVulcan); monitoring co 5 min jest tylko zabezpieczeniem, gdyby zadanie nie wystartowało.
 7. **Powiadomienia**: o czym informować (wejście/wyjście, nowa wiadomość, nowa ocena, nieobecność/spóźnienie, nowe zadanie/sprawdzian/kartkówka, zmiana w planie, wysłana odpowiedź, błąd), w jakich godzinach, jakim kanałem. Domyślnie: tylko o zmianach, bez okresowych podsumowań, bez powielania, krótko tekstem.
 8. **Login eduVulcan**: jeden login opiekuna zwykle obejmuje wszystkie dzieci. Agent prosi o zapisanie go **wyłącznie przez Secure Vault**. Hasła nie wolno przyjmować w czacie, zapisywać w plikach, pamięci ani repo.
 
