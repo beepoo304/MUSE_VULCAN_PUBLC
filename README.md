@@ -1,5 +1,8 @@
 # Muse eduVulcan Panels — szablon publiczny
 
+
+> **Instalacja u nowego użytkownika (2026-12-12):** wykonaj wyczerpującą instrukcję krok po kroku z [`docs/INSTALACJA-2026-12-12.md`](docs/INSTALACJA-2026-12-12.md). Bez własnych decyzji; nie zgłaszaj gotowości bez badge'ów średnich w planie.
+
 Szablony przestrzeni (paneli) eduVulcan dla Muse oraz instrukcja dla agenta Muse, jak odtworzyć je u nowego użytkownika z jego własnymi danymi.
 
 **W tym repo nie ma żadnych danych osobowych ani sekretów.** Nie wpisuj do repo haseł, loginów, kluczy uczniów, nazwisk, nazw szkół ani identyfikatorów kont. Login eduVulcan użytkownik zapisuje wyłącznie w Secure Vault swojego Muse. Klucze uczniów agent trzyma wyłącznie po stronie serwera panelu, nigdy w UI ani w repo.
