@@ -81,3 +81,8 @@ Wszystkie wpisy po polsku. Data: 2026-12-11, o ile nie zaznaczono inaczej.
 
 - Naprawiono duplikaty powiadomień w wątku „Powiadomienia eduVulcan”: rejestr `notifiedKeys` ze stabilnymi kluczami zmian w jedynym pliku stanu monitoringu, zapis klucza przed zgłoszeniem, jeden kanał wysyłki (raport końcowy zadania, bez dodatkowej wysyłki przez agenta).
 - Starsza migawka panelu nie oznacza już „nowej” zmiany; decyduje brak klucza w rejestrze.
+
+## 2026-12-12 — instalacja krok po kroku
+
+- Dodano do README sekcję „Instalacja krok po kroku, bez własnych decyzji”: konfigurator, kopiowanie kodu 1:1, klucze uczniów obowiązkowe, średnie tylko z eduVulcan do migawki.
+- Obowiązkowa weryfikacja badge'ów średnich w planie lekcji przed zgłoszeniem gotowości; brak badge'ów = brak średnich w migawce.

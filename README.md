@@ -14,6 +14,22 @@ Agent instalujący panele **musi** przy instalacji:
 2. Wpisać klucz **wyłącznie po stronie serwera** danego panelu, zastępując placeholder `{{KLUCZ_UCZNIA}}`.
 3. **Nigdy** nie wpisywać kluczy do repo, do UI panelu ani do pamięci długoterminowej i nie commitować ich na GitHub.
 
+## Instalacja krok po kroku, bez własnych decyzji
+
+Wykonaj dokładnie w tej kolejności. Niczego nie upraszczaj i nie projektuj od nowa.
+
+1. Najpierw przeprowadź konfigurator poniżej i ustal: dzieci, typ panelu każdej osoby, skalę ocen każdego dziecka, tenant, interwały, powiadomienia.
+2. Utwórz po jednym panelu na dziecko i osobę według szablonów z `panels/`. Jeśli masz dostęp do gotowego kodu paneli, kopiuj go 1:1 (klient, serwer, migracje) — jedyne dozwolone zmiany to placeholdery: `{{KLUCZ_UCZNIA}}` na klucz dziecka wyłącznie po stronie serwera oraz lokalne ścieżki zależności scaffoldingu. Żadnych „ulepszeń” ani przepisywania z opisu.
+3. Login eduVulcan zapisz tylko w Secure Vault użytkownika. Nie proś o hasło w czacie.
+4. Klucze uczniów są obowiązkowe, osobny dla każdego dziecka. Ustal je z zalogowanej sesji (`api/Context`) albo poproś użytkownika. Bez klucza panel nie działa — to nie jest opcjonalne.
+5. Zaloguj się do eduVulcan sesją przeglądarki, pobierz pierwsze dane każdego dziecka i zapisz pełną migawkę. Komunikat „wymagane zalogowanie” przed pierwszym zapisem znaczy brak migawki, nie błąd logowania — nie loguj ponownie, dokończ pobieranie i zapis.
+6. Średnie pobieraj z eduVulcan, nigdy nie licz sam. Skala punktowa 0–100: średnia ważona w punktach, nigdy nie przeliczaj na 1–6. Średnie muszą trafić do migawki (sekcja średnich przedmiotów), inaczej plan nie pokaże badge'ów.
+7. Odświeżanie: tylko nagłówki wiadomości; treść tylko po ikonce odśwież w widoku wiadomości. Start od razu po kliknięciu, priorytet przed monitoringiem, limit pobierania 90 s i zapis częściowy bez kasowania reszty migawki.
+8. Monitoring według interwałów z konfiguratora. Frekwencja osobno dla każdego dziecka: dwa sprawdzenia co 5 min od początku każdej lekcji, potem cisza.
+9. Powiadomienia tylko o zmianach, każda zmiana raz (rejestr `notifiedKeys`), krótko tekstem, jedna pozycja w linijce, w osobnym wątku powiadomień. Bez duplikatów i podsumowań okresowych.
+10. Weryfikacja przed zgłoszeniem „gotowe”: każdy panel pokazuje dane na żywo; w planie lekcji przy przedmiotach są kolorowe badge średnich w prawej kolumnie, w jednej linii, bez napisu „śr.”. Jeśli badge'ów brak: przyczyna jest w danych — sprawdź, czy migawka zawiera średnie i czy zapis był pełny; pobierz średnie z eduVulcan i zapisz ponownie. Nie zgłaszaj gotowości bez badge'ów.
+11. Raport końcowy krótko: co działa, co nie, przyczyna.
+
 ## Jak użyć (użytkownik)
 
 1. Zainstaluj Muse i załóż konto Meta (e-mailem albo telefonem; Facebook nie jest potrzebny).
